@@ -668,6 +668,16 @@ html { scroll-behavior: smooth; }
   color: #1a2f3d;
   margin: 0 0 8px;
 }
+/* ===== MINI CARRUSEL TARJETAS ===== */
+.cabin-card-photo::after { pointer-events: none; z-index: 1; }
+.cabin-tag, .cabin-capacity { z-index: 2; }
+.mini-car { position: absolute; inset: 0; }
+.mini-car-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mini-car-track::-webkit-scrollbar { display: none; }
+.mini-car-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; transition: none; }
+.cabin-card-nueva:hover .mini-car-track img { transform: none; }
+.mini-car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.85); color: #1a2f3d; font-size: 14px; cursor: pointer; }
+.mini-car-btn.prev { left: 8px; } .mini-car-btn.next { right: 8px; }
 </style>
 
 </head>
@@ -739,7 +749,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="cabin-card-nueva">
       <div class="cabin-card-photo">
-        <img src="images/chalet-el-rebeco-bores-picos-de-europa-fachada-terraza-cesped-vistas-montanas.jpg" alt="Fachada del chalet El Rebeco en Bores con terraza de césped y vistas a las montañas de Picos de Europa" width="1600" height="1205" loading="lazy">
+        <div class="mini-car" data-mini-car>
+<div class="mini-car-track">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-fachada-terraza-cesped-vistas-montanas.jpg" alt="Fachada del chalet El Rebeco en Bores con terraza de césped y vistas a las montañas de Picos de Europa" width="1600" height="1205" loading="lazy">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-salon-comedor-estufa-pellets.jpg" alt="Salón comedor con estufa de pellets y salida al balcón en El Rebeco, Bores" width="1600" height="1205" loading="lazy">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-cocina-americana-encimera-marmol.jpg" alt="Cocina americana equipada con encimera de mármol y vigas de madera en El Rebeco" width="1600" height="1205" loading="lazy">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-dormitorio-cama-matrimonio-balcon.jpg" alt="Dormitorio con cama de matrimonio y balcón en el chalet El Rebeco" width="1600" height="1205" loading="lazy">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-dormitorio-dos-camas-individuales-ventanas.jpg" alt="Dormitorio con dos camas individuales, ventanas y techo de vigas de madera en El Rebeco, Bores" width="1205" height="1600" style="object-position:center 72%" loading="lazy">
+<img src="images/chalet-el-rebeco-bores-picos-de-europa-balcon-vistas-picos-de-europa.jpg" alt="Balcón del chalet El Rebeco con vistas a Picos de Europa nevados" width="1205" height="1600" loading="lazy">
+</div>
+<button type="button" class="mini-car-btn prev" aria-label="Foto anterior">❮</button>
+<button type="button" class="mini-car-btn next" aria-label="Foto siguiente">❯</button>
+</div>
         <span class="cabin-tag">🦌 El Rebeco</span>
         <div class="cabin-capacity">👨‍👩‍👧 Hasta 4 personas</div>
       </div>
@@ -1103,5 +1124,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 
+<script>
+document.querySelectorAll('[data-mini-car]').forEach(function(c){
+  var t=c.querySelector('.mini-car-track');
+  function go(d){var w=t.clientWidth,n=Math.round(t.scrollLeft/w)+d,max=t.children.length-1;
+    if(n<0)n=max;if(n>max)n=0;t.scrollTo({left:n*w,behavior:'smooth'});}
+  c.querySelector('.prev').addEventListener('click',function(e){e.preventDefault();go(-1);});
+  c.querySelector('.next').addEventListener('click',function(e){e.preventDefault();go(1);});
+});
+</script>
 </body>
 </html>
