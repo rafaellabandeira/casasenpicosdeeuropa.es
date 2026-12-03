@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://casasenpicosdeeuropa.es/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
@@ -32,6 +31,7 @@
     <image:image><image:loc>https://casasenpicosdeeuropa.es/images/chalet-el-rebeco-bores-picos-de-europa-entrada-puerta-madera-terraza.jpg</image:loc><image:caption>Puerta de entrada de madera y terraza cercada del chalet El Rebeco en Bores</image:caption></image:image>
     <image:image><image:loc>https://casasenpicosdeeuropa.es/images/chalet-el-rebeco-bores-picos-de-europa-puerta-entrada-madera-piedra.jpg</image:loc><image:caption>Puerta de entrada de madera con marco de piedra del chalet rural El Rebeco</image:caption></image:image>
   </url>
+  <url><loc>https://casasenpicosdeeuropa.es/que-ver-cerca-de-bores.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://casasenpicosdeeuropa.es/chalet-el-urogallo.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://casasenpicosdeeuropa.es/chalet-el-armino.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
 </urlset>
